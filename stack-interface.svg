@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 66" width="248" height="66" role="img" aria-labelledby="t" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<title id="t">Interface: React · TypeScript</title>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#122029"/><stop offset="1" stop-color="#0a151c"/></linearGradient></defs>
+<style>.reveal{animation:lift .66s cubic-bezier(.22,.74,.24,1) 0.0s both}@keyframes lift{from{opacity:.22;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.reveal{animation:none}}</style>
+<rect x=".5" y=".5" width="247" height="65" rx="11" fill="url(#bg)" stroke="#34505a"/>
+<g class="reveal"><path d="M14 12v8" stroke="#a3d5d7" stroke-width="2.5" stroke-linecap="round"/>
+<text x="22" y="19" fill="#a3d5d7" font-weight="720" font-size="10.4" letter-spacing="1.6" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">INTERFACE</text>
+<path d="M14 29H233" stroke="#2b4049"/>
+<g transform="translate(23 45)"><g fill="none" stroke="#91d2db" stroke-width="1.25"><ellipse rx="9.1" ry="3.6"/><ellipse rx="9.1" ry="3.6" transform="rotate(60)"/><ellipse rx="9.1" ry="3.6" transform="rotate(-60)"/></g><circle r="1.58" fill="#91d2db"/></g>
+<text x="37" y="51" fill="#e7eeef" font-weight="680" font-size="15">React</text>
+<circle cx="94" cy="45" r="1.75" fill="#a3d5d7" opacity=".62"/>
+<g transform="translate(107 45)"><rect x="-8" y="-8" width="16" height="16" rx="2.1" fill="#274f58" stroke="#91d2db" stroke-width=".9"/><path d="M-5 -1h6m-3-1v7M6 -1C3 -2 1 0 3 1l2 1c2 1 1 4-2 4H1" fill="none" stroke="#e9f3f4" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="121" y="51" fill="#e7eeef" font-weight="680" font-size="15">TypeScript</text>
+</g></svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 66" width="248" height="66" role="img" aria-labelledby="t" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<title id="t">Services: Node.js · Redis</title>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#122029"/><stop offset="1" stop-color="#0a151c"/></linearGradient></defs>
+<style>.reveal{animation:lift .66s cubic-bezier(.22,.74,.24,1) 0.12s both}@keyframes lift{from{opacity:.22;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.reveal{animation:none}}</style>
+<rect x=".5" y=".5" width="247" height="65" rx="11" fill="url(#bg)" stroke="#34505a"/>
+<g class="reveal"><path d="M14 12v8" stroke="#d0d3ab" stroke-width="2.5" stroke-linecap="round"/>
+<text x="22" y="19" fill="#d0d3ab" font-weight="720" font-size="10.4" letter-spacing="1.6" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">SERVICES</text>
+<path d="M14 29H233" stroke="#2b4049"/>
+<g transform="translate(23 45)"><path d="M0 -9 8 -4.4v9L0 9l-8-4.6v-9Z" fill="#45503a" stroke="#c4d29f" stroke-width="1.2"/><path d="M-4 3v-6l3 5v-5m6 1C3-4 1-1 2 0l2 1c2 1 0 3-2 2" fill="none" stroke="#eaf1d8" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="37" y="51" fill="#e7eeef" font-weight="680" font-size="15">Node.js</text>
+<circle cx="107" cy="45" r="1.75" fill="#d0d3ab" opacity=".62"/>
+<g transform="translate(120 45)"><g stroke="#e6a584" stroke-width="1.0" stroke-linejoin="round" fill="#6a463b"><path d="M-8 1 0 -2 8 1v3L0 8l-8-4Z"/><path d="M-8 -3l8-3 8 3v3L0 4l-8-4Z"/><path d="M-8 -6l8-3 8 3v3L0 1l-8-4Z"/></g><path d="m-2-6 2-1 2 1-2 1Z" fill="#ffe0bd"/></g>
+<text x="134" y="51" fill="#e7eeef" font-weight="680" font-size="15">Redis</text>
+</g></svg>
