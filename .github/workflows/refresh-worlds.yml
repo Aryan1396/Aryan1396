@@ -30,7 +30,7 @@ jobs:
 
       - name: Commit changed generated assets only
         run: |
-          git add -- city.svg planets.svg aquarium.svg world-data-provenance.json
+          git add -- city.svg language-orbit.svg repository-reef.svg world-data-provenance.json
           if git diff --cached --quiet; then
             echo 'No changes to publish.'
             exit 0
