@@ -589,8 +589,8 @@ def main():
         }
         outputs = {
             "city.svg": render_city(days),
-            "planets.svg": render_planets(original, languages, stop),
-            "aquarium.svg": render_reef(pins, pin_source, public_repos),
+            "language-orbit.svg": render_planets(original, languages, stop),
+            "repository-reef.svg": render_reef(pins, pin_source, public_repos),
             "world-data-provenance.json": json.dumps(provenance, indent=2) + "\n",
         }
         changed = save_if_changed(args.output_dir, outputs)
