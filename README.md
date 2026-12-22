@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./studio-loop.webp" width="100%" alt="An animated 3D coding room: typing, a coffee break, responsive screens, and a changing city skyline." />
+  <img src="./studio-smooth.webp" width="100%" alt="An animated 3D coding room: typing, a coffee break, responsive screens, and a changing city skyline." />
 </p>
 
 ## Hey, I’m Aryan Patel 👋
