@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="136" viewBox="0 0 350 136" role="img" aria-labelledby="title" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<title id="title">BACKEND &amp; INTEGRATIONS: Node.js · Express.js · NestJS; REST APIs · Socket.io · BullMQ; JWT · RBAC · SAP Integration; Hocuspocus · Stripe</title>
+<defs><linearGradient id="bg" x2="100%" y2="100%"><stop stop-color="#122029"/><stop offset="1" stop-color="#0a151c"/></linearGradient></defs>
+<style>.reveal{animation:lift .7s cubic-bezier(.22,.74,.24,1) 0.22s both}@keyframes lift{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.reveal{animation:none}}</style>
+<rect x=".5" y=".5" width="349" height="135" rx="12" fill="url(#bg)" stroke="#34505a"/>
+<g class="reveal">
+<path d="M16 13v10" stroke="#cbd6a0" stroke-width="3" stroke-linecap="round"/>
+<text x="25" y="21" fill="#cbd6a0" font-weight="720" font-size="11" letter-spacing="1.5" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">BACKEND &amp; INTEGRATIONS</text>
+<text x="333" y="21" text-anchor="end" fill="#778e95" font-size="10" font-family="monospace">03</text>
+<path d="M16 33H334" stroke="#2b4049"/>
+<text x="16" y="53" font-size="15" font-weight="590" fill="#e7eeef">Node.js · Express.js · NestJS</text><text x="16" y="76" font-size="15" font-weight="590" fill="#e7eeef">REST APIs · Socket.io · BullMQ</text><text x="16" y="99" font-size="15" font-weight="590" fill="#e7eeef">JWT · RBAC · SAP Integration</text><text x="16" y="122" font-size="15" font-weight="590" fill="#e7eeef">Hocuspocus · Stripe</text>
+</g></svg>

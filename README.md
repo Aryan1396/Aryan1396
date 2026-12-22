@@ -14,10 +14,15 @@
 
 I build web apps and backend systems that hold up when things go wrong. I like the work you can measure: making sure a seat is booked only once, keeping tenant data isolated, and recovering edits after a crash.
 
+## Technical toolkit
+
 <p align="center">
-<img src="./stack-interface.svg" width="248" alt="Interface: React and TypeScript" />
-<img src="./stack-services.svg" width="248" alt="Services: Node.js and Redis" />
-<img src="./stack-platform.svg" width="248" alt="Data and infrastructure: PostgreSQL and Docker" />
+<img src="./skills-languages.svg" width="350" alt="LANGUAGES: PRIMARY: JavaScript (ES6+) · TypeScript · SQL; FAMILIAR: Python · Java · C++" />
+<img src="./skills-frontend.svg" width="350" alt="FRONTEND: UI: React.js · Next.js · Tailwind CSS; WEB: HTML5 · CSS3 · Yjs" />
+<img src="./skills-backend.svg" width="350" alt="BACKEND &amp; INTEGRATIONS: Node.js · Express.js · NestJS; REST APIs · Socket.io · BullMQ; JWT · RBAC · SAP Integration; Hocuspocus · Stripe" />
+<img src="./skills-data.svg" width="350" alt="DATA &amp; CACHING: PostgreSQL · MongoDB · MySQL; Redis · Database Design; Aggregation Pipelines" />
+<img src="./skills-devops.svg" width="350" alt="DEVOPS &amp; CLOUD: Docker · Jenkins · CI/CD · AWS EC2; Git · GitHub · Postman; Project tools: Nginx · k6" />
+<img src="./skills-fundamentals.svg" width="350" alt="ENGINEERING FUNDAMENTALS: DSA · OOP · System Design; SOLID Principles · Agile; Debugging · Testing; DBMS · OS · Computer Networks" />
 </p>
 
 ## Built to hold up
