@@ -1,63 +1,50 @@
-<h1 align="center">Aryan Patel</h1>
-<p align="center"><strong>Full-Stack Software Engineer · Backend & Performance Engineering</strong></p>
+<!-- Original self-contained portfolio graphics, kept in this repository. -->
 <p align="center">
-  Ahmedabad, India &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/aryan1396/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://leetcode.com/u/Aryan139/">LeetCode</a>
+  <img src="./profile-header.svg" alt="Aryan Patel | Full-stack software engineer | Backend and performance engineering" width="100%" />
+</p>
+<p align="center">
+  <a href="https://www.linkedin.com/in/aryan1396/"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
+  <a href="https://leetcode.com/u/Aryan139/"><strong>LeetCode</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/Aryan1396?tab=repositories"><strong>All repositories</strong></a>
 </p>
 
-I build web and mobile products with React, TypeScript, Node.js, PostgreSQL and Redis. At Latitude Technolabs, I work on React interfaces and backend APIs. My personal projects explore concurrency, data isolation, real-time collaboration and reliability.
+At **Latitude Technolabs**, I build React interfaces and Node.js APIs. I focus on full-stack web and mobile development, concurrency, data isolation and fault-tolerant systems, and I test the engineering decisions behind my projects.
 
-## Engineering results
+## Benchmarks
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <a href="https://github.com/Aryan1396/SeatLock"><strong>SeatLock</strong></a><br><br>
-      <strong>0 double-bookings</strong><br>
-      ~2,000 concurrent virtual users<br><br>
-      <strong>7.5× throughput</strong><br>
-      1,249 read requests/sec (avg.)
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/Aryan1396/TenantHub"><strong>TenantHub</strong></a><br><br>
-      <strong>0 data leaks</strong><br>
-      110 cross-tenant attempts<br><br>
-      <strong>62.3× faster</strong><br>
-      Indexed tenant query
-    </td>
-    <td align="center" width="33%">
-      <a href="https://github.com/Aryan1396/SyncDocs"><strong>SyncDocs</strong></a><br><br>
-      <strong>100% convergence</strong><br>
-      150 simultaneous editors<br><br>
-      <strong>0 acknowledged edits lost</strong><br>
-      20 forced server crashes
-    </td>
-  </tr>
-</table>
+<p align="center"><img src="./profile-benchmarks.svg" width="100%" alt="SeatLock: zero double-bookings, 7.5 times throughput. TenantHub: zero leaks across 110 attempts, 62.3 times faster indexed query. SyncDocs: 100 percent convergence, zero lost acknowledged edits." /></p>
 
-<sub>Measured in local benchmark and reliability tests, not production traffic. Test conditions and results are documented in the project repositories.</sub>
+<sub>Measured in local test environments, not production traffic. SeatLock reached 1,249 average read requests/sec; TenantHub reduced 100 duplicate webhooks to one billing change; SyncDocs tested 150 simultaneous editors and 20 forced server crashes. See the repositories for test conditions and results.</sub>
 
-## Featured projects
+## Selected projects
 
-| Project | What it solves | Core technologies |
-| :--- | :--- | :--- |
-| [SeatLock](https://github.com/Aryan1396/SeatLock) | Concurrent seat reservations without duplicate bookings | TypeScript, PostgreSQL, Redis, Nginx |
-| [TenantHub](https://github.com/Aryan1396/TenantHub) | Data isolation, role-based access and idempotent billing for multi-tenant SaaS | NestJS, PostgreSQL RLS, Prisma, Redis |
-| [SyncDocs](https://github.com/Aryan1396/SyncDocs) | Simultaneous editing, offline recovery and durable document synchronization | Yjs, WebSockets, NestJS, PostgreSQL |
-| [Podcastr AI](https://github.com/Aryan1396/podcastr-main) | Create, discover and listen to AI-generated podcasts | Next.js, TypeScript, OpenAI, Convex, Clerk |
-| [Tracker](https://github.com/Aryan1396/trackexpenses) | Automatic expense logging from supported Android payment notifications and bank SMS, with offline storage | React Native, Expo, TypeScript, SQLite |
-| [Slotline Scheduler](https://github.com/Aryan1396/slotline-scheduler) | Appointment scheduling through shareable links and configurable availability | React, Node.js, Express, MongoDB |
+<p align="center">
+  <a href="https://github.com/Aryan1396/SeatLock"><img src="./profile-seatlock.svg" width="49%" alt="SeatLock — concurrent ticket booking with PostgreSQL and Redis" /></a>
+  <a href="https://github.com/Aryan1396/TenantHub"><img src="./profile-tenanthub.svg" width="49%" alt="TenantHub — multi-tenant SaaS and database-level tenant isolation" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Aryan1396/SyncDocs"><img src="./profile-syncdocs.svg" width="49%" alt="SyncDocs — real-time collaborative editor with Yjs and WebSockets" /></a>
+  <a href="https://github.com/Aryan1396/podcastr-main"><img src="./profile-podcastr.svg" width="49%" alt="Podcastr AI — create podcasts with Next.js and OpenAI" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Aryan1396/trackexpenses"><img src="./profile-tracker.svg" width="49%" alt="Tracker — automatic payment expense logging on Android" /></a>
+  <a href="https://github.com/Aryan1396/slotline-scheduler"><img src="./profile-slotline.svg" width="49%" alt="Slotline Scheduler — appointment scheduling with React and Node.js" /></a>
+</p>
 
 ## Tech stack
 
-- **Frontend & mobile:** React, Next.js, React Native, Expo, TypeScript, JavaScript, Tailwind CSS
-- **Backend & APIs:** Node.js, Express, NestJS, REST APIs, WebSockets
-- **Data & infrastructure:** PostgreSQL, MongoDB, Redis, SQLite, Docker, Nginx, GitHub Actions
-- **Engineering practice:** Database transactions, concurrency, automated testing, load testing, API design, debugging
+<p align="center"><img src="./profile-stack.svg" width="100%" alt="React, Next.js, React Native, Expo, TypeScript, Tailwind CSS; Node.js, Express, NestJS, REST APIs, WebSockets, Yjs; PostgreSQL, Redis, MongoDB, SQLite, Docker and Nginx" /></p>
 
-## Current focus
+**Engineering practice:** API design · Database transactions · Automated testing · Load testing · Git and CI/CD
 
-- Building reliable full-stack systems and strengthening backend architecture.
-- Exploring practical AI integrations with existing web applications.
-- Practicing data structures and algorithms in [JavaScript](https://github.com/Aryan1396/leetcode_solutions).
+## Activity
 
-<p align="center"><a href="https://www.linkedin.com/in/aryan1396/">Connect on LinkedIn</a> · <a href="https://github.com/Aryan1396?tab=repositories">Explore all repositories</a></p>
+<p align="center"><img src="./profile-activity.svg" width="100%" alt="GitHub contribution calendar snapshot: 267 contributions in the last year, 22 December 2026" /></p>
+
+<sub>See the native GitHub contribution graph below for live activity.</sub>
+
+## Currently learning
+
+AI engineering and practical LLM integrations · Distributed systems · [Data structures and algorithms in JavaScript](https://github.com/Aryan1396/leetcode_solutions)
+
+<p align="center"><a href="https://www.linkedin.com/in/aryan1396/"><strong>Let's connect on LinkedIn ↗</strong></a></p>
