@@ -8,6 +8,7 @@ import datetime
 import html
 from html.parser import HTMLParser
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -358,114 +359,199 @@ def render_city(all_days):
     return end(s)
 
 
-def render_planets(repos,languages,end_day):
-    mode='GitHub Linguist code bytes'
-    foot='GitHub Linguist bytes · profile repo excluded'
-    pct=True
-    grand=sum(languages.values())
-    colors={'JavaScript':('#fde194','#d2973c','#584027'),'TypeScript':('#9ee0fa','#4d9dcc','#194762'),'HTML':('#f5bd9c','#d8795f','#6f3c33'),'CSS':('#d7efc5','#84ad7e','#305347'),'Python':('#ffe8a1','#ca9a5c','#573d2b'),'Shell':('#d4e3eb','#7a9daa','#283c47'),'Other':('#dce3ee','#8592a7','#313c52')}
-    top=sorted(languages.items(), key=lambda kv: (-kv[1], kv[0]))[:4]
-    if len(languages)>4: top=top+[('Other',grand-sum(v for _,v in top))]
-    css='.pulse{animation:pulse 5.8s ease-in-out infinite}.twinkle{animation:twinkle 4.6s ease-in-out infinite}.sat{animation:orbit 14s linear infinite;transform-origin:0 0}@keyframes pulse{0%,100%{opacity:.28}50%{opacity:.65}}@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}@keyframes orbit{to{transform:rotate(360deg)}}'
-    defs=gradient('core',['#fff1c1','#e69e52','#98592e'],True)
-    defs+=''.join(gradient('p'+str(i), list(colors.get(name,colors['Other'])),True) for i,(name,_) in enumerate(top))
-    s=start(292,'Language Orbit',f'{mode} across {len(repos)} original public code repositories on GitHub, excluding this profile repository: '+', '.join(f'{k}: {v:,}' for k,v in sorted(languages.items(), key=lambda kv: (-kv[1], kv[0])))+'. The diagram is stylized, and not a model of orbital distance.',['#111b29','#070d15'],defs,css)
-    heading(s,'02','CODE MIX','Language Orbit','#9bc9e2')
-    s.append(txt(31,91,f'{len(repos)} original public code repos',14,'#d4dfe6',500))
-    s.append(txt(31,112,foot,11,'#9faebb'))
+def motion_rule(name, duration, samples, transform):
+    """CSS transform keyframes at small intervals; robust in standalone SVG images."""
+    css = f".{name}{{animation:{name} {duration}s linear infinite}}@keyframes {name}{{"
+    for i in range(samples + 1):
+        css += f"{i*100/samples:.4f}%{{transform:{transform(i/samples)}}}"
+    return css + "}"
+
+
+def orbit(rx, ry, phase, t):
+    # Rotate all ellipses by the same mild inclination, maintaining concentric rings.
+    u = math.tau*(t + phase)
+    th = math.radians(-12)
+    x, y = rx*math.cos(u), ry*math.sin(u)
+    return x*math.cos(th)-y*math.sin(th), x*math.sin(th)+y*math.cos(th)
+
+
+def render_planets(repos, languages, end_day):
+    ranked = sorted(languages.items(), key=lambda kv: (-kv[1],kv[0]))
+    grand = sum(languages.values())
+    top = ranked[:4]
+    rem = grand - sum(n for _,n in top)
+    if rem > 0:
+        top.append(("Other", rem))
+    palette = {
+        'JavaScript':('#fff0ad','#e1a545','#79512b'),
+        'TypeScript':('#b4e5ff','#4e9ac3','#245073'),
+        'HTML':('#ffd1ae','#d37c65','#714336'),
+        'CSS':('#e0efae','#89b473','#39644f'),
+        'Python':('#ffe7a4','#cda070','#5f5144'),
+        'Other':('#dce4ed','#8595ad','#46536b'),
+    }
+    alternates = [('#bae3d5','#6caea0','#2e5c59'),('#eedcae','#be905d','#6b513b')]
+    colors = [palette.get(name,alternates[i%2]) for i,(name,_) in enumerate(top)]
+    ellipses = [(62,30,.05,13),(108,44,.43,19),(158,58,.71,25),(206,73,.29,33),(256,88,.58,41)]
+    cX,cY = 632,151
+    css = '.twinkle{animation:stars 5.8s ease-in-out infinite}@keyframes stars{0%,100%{opacity:.28}50%{opacity:.85}}'
+    css += '.sunbreath{animation:sun 7s ease-in-out infinite}@keyframes sun{0%,100%{opacity:.27}50%{opacity:.52}}'
+    defs = gradient('sun',['#fff5cd','#f4b85c','#87472e'],True)
+    defs += '<radialGradient id="sunhalo"><stop stop-color="#facb7c" stop-opacity=".44"/><stop offset="1" stop-color="#ef9556" stop-opacity="0"/></radialGradient>'
+    for i, ((rx,ry,phase,duration),col) in enumerate(zip(ellipses,colors)):
+        defs += gradient(f'planet{i}',col,True)
+        sx,sy = orbit(rx,ry,phase,0)
+        def transform(t,rx=rx,ry=ry,phase=phase,sx=sx,sy=sy):
+            x,y = orbit(rx,ry,phase,t)
+            return f'translate({x-sx:.3f}px,{y-sy:.3f}px)'
+        css += motion_rule(f'orb{i}',duration,64,transform)
+    detail = ', '.join(f'{name}: {n:,}' for name,n in ranked)
+    s = start(310,'Language Orbit',f'Smoothly orbiting planets represent GitHub Linguist bytes across {len(repos)} original public code repositories, excluding this profile repository. {detail}. The legend is stationary for readability.',['#101b26','#080f18'],defs,css)
+    heading(s,'02','GITHUB CODE MIX','Language Orbit','#9bc9e2')
+    s.append(txt(31,91,f'{len(repos)} original public code repos',14,'#dde6ee',500))
+    s.append(txt(31,113,'GitHub Linguist bytes · profile repo excluded',11,'#afbfcc'))
+    s.append(line(31,132,259,132,'#354854'))
     for i,(name,n) in enumerate(top):
-        yy=148+i*23
-        s.append(circ(36,yy-4,4,colors.get(name,colors['Other'])[0]))
-        s.append(txt(49,yy,name,13,'#dce7eb',550))
-        s.append(mono(255,yy, f'{100*n/grand:.1f}%' if pct else f'{n} repos',11,'#c6d7df',600,'text-anchor="end"'))
-    s.append(mono(31,272,'SNAPSHOT / '+end_day,9,'#94acbb'))
-    r=random.Random(9396)
-    for i in range(160):
-        x,y=r.randrange(306,934),r.randrange(24,274)
-        rad=r.choice([.5,.6,.75,.85,1.15])
-        s.append(circ(x,y,rad,r.choice(['#52767d','#b8c6d9','#65869c']),f'opacity="{r.uniform(.25,.60):.2f}"'+(f' class="twinkle" style="animation-delay:-{r.random()*5:.2f}s"' if i%7==0 else '')))
-    for i,(rx,ry) in enumerate([(66,27),(111,43),(157,59),(205,72),(253,91)][:len(top)]):
-        s.append(f'<ellipse cx="639" cy="145" rx="{rx}" ry="{ry}" transform="rotate(-17 639 145)" fill="none" stroke="#6b8799" stroke-opacity="{.62-i*.07:.2f}" stroke-width=".7" stroke-dasharray="{2+i%2} 4"/>')
-    s.append(circ(639,145,40,'#d99e57','opacity=".19" class="pulse"'))
-    s.append(circ(639,145,33,'#eeb85d','opacity=".19"'))
-    s.append(circ(639,145,26,'url(#core)'))
-    s.append(mono(639,149,'AP',12,'#362112',700,'text-anchor="middle"'))
-    coords=[(696,114,22),(542,184,20),(477,130,16),(819,157,15),(854,65,11)]
-    for i,((name,n),(x,y,radius)) in enumerate(zip(top,coords)):
-        col=colors.get(name,colors['Other'])
-        s.append(f'<g><title>{esc(name)}: {n:,} {"bytes" if pct else "repositories"}</title>')
-        s.append(circ(x,y,radius+6,col[1],f'class="pulse" style="animation-delay:-{i*.74}s"'))
-        s.append(circ(x,y,radius,'url(#p'+str(i)+')'))
-        s.append(f'<ellipse cx="{x}" cy="{y}" rx="{radius+7}" ry="{radius*.38}" transform="rotate(-23 {x} {y})" fill="none" stroke="{col[0]}" stroke-opacity=".64" stroke-width="1.1"/>')
-        s.append(circ(x-radius*.31,y-radius*.33,radius*.22,'#ffffff','opacity=".14"'))
-        s.append(mono(x,y+radius+17,name.upper(),9,col[0],600,'text-anchor="middle"'))
-        s.append('</g>')
+        y = 155 + 24*i
+        s.append(circ(37,y-4,4.5,colors[i][0]))
+        s.append(txt(51,y,name,14,'#e3edf2',600))
+        s.append(mono(260,y,f'{100*n/grand:.1f}%',12,'#c9dbe4',650,'text-anchor="end"'))
+    s.append(mono(31,287,'PUBLIC SNAPSHOT / '+end_day,9,'#9cadbf'))
+    r = random.Random(10396)
+    for j in range(192):
+        x,y = r.randrange(302,939),r.randrange(18,292)
+        s.append(circ(x,y,r.choice([.44,.58,.78,.95,1.14]),r.choice(['#779faf','#a6bed1','#526f8e']),
+                      f'opacity="{r.uniform(.28,.68):.2f}"'+(f' class="twinkle" style="animation-delay:-{r.random()*6:.2f}s"' if j%7==0 else '')))
+    for i,(rx,ry,_,_) in enumerate(ellipses[:len(top)]):
+        s.append(f'<ellipse cx="{cX}" cy="{cY}" rx="{rx}" ry="{ry}" transform="rotate(-12 {cX} {cY})" fill="none" stroke="#94abbc" stroke-opacity="{.44-i*.036:.2f}" stroke-width=".7" stroke-dasharray="2 4"/>')
+    s.append(circ(cX,cY,68,'url(#sunhalo)','class="sunbreath"'))
+    s.append(circ(cX,cY,38,'url(#sunhalo)'))
+    s.append(circ(cX,cY,21,'url(#sun)'))
+    s.append(circ(cX-6,cY-7,4.4,'#fff7d4','opacity=".38"'))
+    for i,((name,n),(rx,ry,phase,_)) in enumerate(zip(top,ellipses)):
+        r0=[15.4,13.4,11.5,10.2,8.8][i]
+        x,y=orbit(rx,ry,phase,0)
+        col=colors[i]
+        s.append(f'<g transform="translate({cX+x:.3f},{cY+y:.3f})"><g class="orb{i}"><title>{esc(name)}: {n:,} bytes</title>')
+        s.append(circ(0,0,r0+3.6,col[1],'opacity=".23"'))
+        s.append(circ(0,0,r0,f'url(#planet{i})'))
+        if i==1 or i==3:
+            s.append(f'<ellipse rx="{r0+6.4:.2f}" ry="{r0*.36:.2f}" transform="rotate(-26)" fill="none" stroke="{col[0]}" stroke-opacity=".79" stroke-width="1.05"/>')
+        else:
+            s.append(f'<path d="M{-r0*.85:.2f} {-r0*.37:.2f} Q0 {r0*.08:.2f} {r0*.88:.2f} {-r0*.31:.2f} M{-r0*.93:.2f} {r0*.19:.2f} Q0 {r0*.57:.2f} {r0*.82:.2f} {r0*.28:.2f}" fill="none" stroke="{col[0]}" stroke-opacity=".37" stroke-width="1.3" stroke-linecap="round"/>')
+        s.append(circ(-r0*.31,-r0*.35,r0*.21,'#fff','opacity=".30"'))
+        s.append('</g></g>')
     return end(s)
 
 
+def swim(i,t):
+    # Smooth loop with two harmonics. Each independent fish crosses the tank,
+    # dives and resurfaces, rather than oscillating around a stationary panel.
+    phases=(.5912,.1432,.0386,.2343,.9545,.0932)  # spread initial positions and reduce close passes
+    signs=(1,-1,1,-1,-1,1)
+    hph=(.2,1.9,.6,2.3,.8,-.7)
+    vph=(.5,2.1,2.8,-.8,1.7,3.5)
+    u=math.tau*(t*signs[i]+phases[i])
+    x=480+(353+(i%3)*12)*math.sin(u)+(30+i*2)*math.sin(2*u+hph[i])
+    y=161+(47+i%3*8)*math.sin(u+vph[i])+(18+i%2*8)*math.sin(2*u-hph[i])
+    dx=signs[i]*((353+(i%3)*12)*math.cos(u)+2*(30+i*2)*math.cos(2*u+hph[i]))
+    dy=signs[i]*((47+i%3*8)*math.cos(u+vph[i])+2*(18+i%2*8)*math.cos(2*u-hph[i]))
+    # Foreshorten as they turn, then swap heading; body goes edge-on in the turn.
+    flip=math.tanh(dx/45)
+    pitch=math.degrees(math.atan2(dy,max(abs(dx),55)))
+    pitch=max(-37,min(37,pitch)) * (1 if dx >= 0 else -1)
+    depth=.87+.17*math.sin(u+vph[i]*.74)+i*.022
+    return x,y,flip,pitch,depth
+
+
 def render_reef(pins,pin_source,public_repos):
-    templates = [
-        ('#edbc79','#a55f48',394,108,1.1,0),
-        ('#8bcab4','#316e70',583,103,.93,1),
-        ('#a6cfee','#426da5',793,97,1.0,2),
-        ('#dbe7a9','#73935b',440,190,.91,1),
-        ('#e3a47f','#935f54',634,190,1.04,0),
-        ('#98d9d6','#3b818d',826,189,.88,2),
+    palette=[
+        ('#edc788','#ab624e',0),('#a7dac2','#488582',1),('#b2d7f2','#577caa',2),
+        ('#e3eeb1','#879957',1),('#ffd1a0','#bf8266',0),('#a4e2e7','#47818b',2),
     ]
-    repo_records = {r["full_name"].casefold(): r for r in public_repos}
-    fish = []
-    for full_name, (c, d, x, y, scale, style) in zip(pins, templates):
-        name = full_name.split("/")[-1]
-        rec = repo_records.get(full_name.casefold(), {})
-        display, tag = SHORT_NAMES.get(name.casefold(), (name, rec.get("language") or "GitHub repository"))
-        fish.append((display,c,d,tag,x,y,scale,style))
-    css='.drift{animation:swim 8s ease-in-out infinite}.tail{transform-origin:-27px 0px;animation:tail 1.15s ease-in-out infinite}.bubble{animation:rise 7s linear infinite}.ray{animation:ray 11s ease-in-out infinite}.weed{transform-box:fill-box;transform-origin:bottom center;animation:weed 5.6s ease-in-out infinite}@keyframes swim{0%,100%{transform:translate(0,0)}35%{transform:translate(12px,-5px)}70%{transform:translate(-10px,4px)}}@keyframes tail{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.69)}}@keyframes rise{0%{transform:translateY(11px);opacity:0}17%{opacity:.6}80%{opacity:.42}100%{transform:translateY(-105px);opacity:0}}@keyframes ray{0%,100%{opacity:.27}50%{opacity:.60}}@keyframes weed{0%,100%{transform:skewX(-3deg)}50%{transform:skewX(4deg)}}'
-    defs=gradient('sand',['#1d3d44','#162329'])+gradient('ray',['#467367','#1d383f','#112535'])
-    defs+=''.join(gradient('f'+str(i),[c,d],True) for i,(_,c,d,*_) in enumerate(fish))
-    s=start(280,'Repository Reef','Pinned GitHub projects represented by fish: '+', '.join(x[0] for x in fish)+'.',['#12303b','#081921'],defs,css)
-    for i,(a,b) in enumerate([(273,405),(454,598),(697,812),(855,923)]):
-        s.append(poly([(a,-6),(a+44,-6),(b+46,248),(b,248)],'url(#ray)',f'class="ray" style="animation-delay:-{i*2.3}s"'))
-    s.append('<path d="M0 249Q111 228 261 251T543 250T783 247T960 245V280H0Z" fill="url(#sand)" stroke="#365b5f" stroke-width="1"/>')
-    r=random.Random(93)
-    for i in range(62):
-        s.append(circ(r.randrange(8,953),r.randrange(256,278),r.choice([.5,.8,1]),'#97b3ab','opacity=".33"'))
-    for i,(x,k) in enumerate([(26,.44),(209,.58),(303,.69),(348,.43),(501,.46),(547,.32),(711,.49),(756,.30),(934,.73)]):
-        s.append(f'<g transform="translate({x},252) scale({k})"><g class="weed" style="animation-delay:-{i*.49}s">')
-        for j in range(5):
-            startx=j*8-18; p=r.randrange(10,40); h=r.randrange(44,93); mid=r.uniform(-17,16)
-            s.append(f'<path d="M{startx} 0 Q{startx+mid} {-h*.34} {startx+6} {-h*.61} T{startx-p//4} {-h}" fill="none" stroke="{r.choice(["#477f70","#528b78","#629785","#3f776f"])}" stroke-width="{r.uniform(1.8,3.9):.2f}" stroke-linecap="round" opacity=".9"/>')
-        s.append('</g></g>')
-    for i in range(27):
-        x=r.randrange(285,952);y=r.randrange(192,256); rad=r.uniform(1.2,4.2)
-        s.append(circ(x,y,rad,'none',f'stroke="#80b5b4" stroke-width=".7" opacity=".35" class="bubble" style="animation-delay:-{(i*1.61)%7:.2f}s"'))
-    heading(s,'03','PINNED REPOSITORIES' if pin_source == 'public pins' else 'RECENT REPOSITORIES','Repository Reef','#9cd5c7')
-    s.append(txt(31,92,f'{len(fish)} '+('project' if len(fish) == 1 else 'projects')+', one little ecosystem.',14,'#d3e2e7'))
-    s.append(mono(31,269,'GITHUB / ARYAN1396',9,'#aec8cf'))
-    for i,(name,col,dark,tag,x,y,k,style) in enumerate(fish):
-        s.append(f'<g transform="translate({x},{y})"><g class="drift" style="animation-delay:-{i*1.23}s">')
-        s.append(f'<g transform="scale({k})"><title>{esc(name)} — {esc(tag)}</title>')
-        if style==0:
-            tail='M-27 0 Q-46 -5 -51 -20 Q-51 -3 -47 0 Q-51 4 -51 20 Q-44 11 -27 0Z'
-            body='M-32 0 C-17 -21 14 -21 35 -3 Q39 0 35 4 C12 24 -18 20 -32 0Z'
-        elif style==1:
-            tail='M-29 0 Q-52 -6 -53 -15 Q-60 -1 -51 13 Q-47 7 -29 0Z'
-            body='M-34 0 C-25 -14 -9 -22 8 -20 Q25 -15 36 1 Q25 21 0 21 Q-23 19 -34 0Z'
+    durations=(17,21,14,25,19,23)
+    repo_records={r['full_name'].casefold():r for r in public_repos}
+    fish=[]
+    css='.tail{transform-origin:-27px 0px;animation:tail .72s ease-in-out infinite}.bubble{animation:bubble 7.6s linear infinite}.ray{animation:ray 12s ease-in-out infinite}.weed{transform-box:fill-box;transform-origin:bottom center;animation:weed 5.7s ease-in-out infinite}'
+    css+='@keyframes tail{0%,100%{transform:scaleX(1) skewY(-5deg)}50%{transform:scaleX(.66) skewY(7deg)}}@keyframes bubble{0%{transform:translateY(12px);opacity:0}18%{opacity:.48}78%{opacity:.35}100%{transform:translateY(-137px);opacity:0}}@keyframes ray{0%,100%{opacity:.23}50%{opacity:.48}}@keyframes weed{0%,100%{transform:skewX(-4deg)}50%{transform:skewX(5deg)}}'
+    for i,(full_name,(c,d,body_kind)) in enumerate(zip(pins,palette)):
+        name=full_name.split('/')[-1]
+        display, tag=SHORT_NAMES.get(name.casefold(),(name,repo_records.get(full_name.casefold(),{}).get('language') or 'GitHub repository'))
+        fish.append((display,tag,c,d,body_kind))
+        sx,sy,*_=swim(i,0)
+        def move(t,i=i,sx=sx,sy=sy):
+            x,y,*_=swim(i,t)
+            return f'translate({x-sx:.3f}px,{y-sy:.3f}px)'
+        def turn(t,i=i):
+            _,_,flip,pitch,depth=swim(i,t)
+            return f'rotate({pitch:.3f}deg) scale({flip*depth:.4f},{depth:.4f})'
+        css += motion_rule(f'swim{i}',durations[i],72,move)
+        css += motion_rule(f'turn{i}',durations[i],72,turn)
+    defs=gradient('sand',['#34565b','#1c383d'])
+    defs+='<linearGradient id="beam" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#80beac" stop-opacity=".33"/><stop offset="1" stop-color="#446b6b" stop-opacity="0"/></linearGradient>'
+    defs+='<radialGradient id="surface"><stop stop-color="#77ada7" stop-opacity=".23"/><stop offset="1" stop-color="#123d4b" stop-opacity="0"/></radialGradient>'
+    defs+='<clipPath id="tank"><rect x="3" y="75" width="954" height="198" rx="8"/></clipPath>'
+    defs+=''.join(gradient(f'fish{i}',[c,d],True) for i,(_,_,c,d,_) in enumerate(fish))
+    desc='Public GitHub repositories represented by fish that independently turn and swim on different routes: '+', '.join(n for n,_,_,_,_ in fish)+'. The six matching labels are stationary for readability.'
+    s=start(334,'Repository Reef',desc,['#153747','#091d29'],defs,css)
+    s.append('<ellipse cx="602" cy="5" rx="520" ry="115" fill="url(#surface)"/>')
+    for i,(x,m) in enumerate([(78,206),(263,387),(489,620),(734,856),(886,990)]):
+        s.append(poly([(x,-6),(x+45,-6),(m+46,255),(m-3,255)],'url(#beam)',f'class="ray" style="animation-delay:-{i*2.2}s"'))
+    s.append('<path d="M0 247Q95 229 248 250T478 248T718 250T960 239V272H0Z" fill="#12343c" stroke="#2c5258" stroke-width="1"/>')
+    s.append('<path d="M0 263Q122 241 251 260T496 264T747 255T960 263V280H0Z" fill="url(#sand)" stroke="#487070" stroke-opacity=".62" stroke-width="1"/>')
+    rng=random.Random(7393)
+    for _ in range(75):
+        s.append(circ(rng.randrange(8,953),rng.randrange(261,279),rng.choice([.48,.68,.95]),'#a4c3b7','opacity=".33"'))
+    def plants(rows):
+        for i,(x,k) in enumerate(rows):
+            s.append(f'<g transform="translate({x},263) scale({k})"><g class="weed" style="animation-delay:-{i*.71}s">')
+            for j in range(5):
+                xx=j*8-17; p=rng.randrange(11,36); hh=rng.randrange(43,98); mid=rng.uniform(-17,16)
+                s.append(f'<path d="M{xx} 0 Q{xx+mid:.2f} {-hh*.34:.2f} {xx+6} {-hh*.61:.2f} T{xx-p//4} {-hh}" fill="none" stroke="{rng.choice(["#3b7369","#4b8275","#67988a","#497969"])}" stroke-width="{rng.uniform(1.7,3.8):.2f}" stroke-linecap="round" opacity=".82"/>')
+            s.append('</g></g>')
+    plants([(26,.67),(142,.41),(280,.63),(432,.46),(622,.55),(792,.61),(935,.77)])
+    s.append('<g clip-path="url(#tank)">')
+    for i in range(33):
+        x=rng.randrange(26,934); y=rng.randrange(200,257); rr=rng.uniform(1.1,3.8)
+        s.append(circ(x,y,rr,'none',f'stroke="#9dc6c4" stroke-width=".72" opacity=".3" class="bubble" style="animation-delay:-{(i*1.61)%7.6:.2f}s"'))
+    for i,(name,tag,c,d,shape) in enumerate(fish):
+        x,y,flip,pitch,depth=swim(i,0)
+        s.append(f'<g transform="translate({x:.3f},{y:.3f})"><g class="swim{i}"><title>{esc(name)} — {esc(tag)}</title>')
+        s.append(f'<g class="turn{i}" style="transform:rotate({pitch:.3f}deg) scale({flip*depth:.4f},{depth:.4f})">')
+        if shape==0:
+            tail='M-27 0Q-46 -5 -51 -20Q-51 -3 -47 0Q-51 4 -51 20Q-44 11 -27 0Z'
+            body='M-32 0C-17 -21 14 -21 35 -3Q39 0 35 4C12 24 -18 20 -32 0Z'
+        elif shape==1:
+            tail='M-29 0Q-52 -6 -53 -15Q-60 -1 -51 13Q-47 7 -29 0Z'
+            body='M-34 0C-25 -14 -9 -22 8 -20Q25 -15 36 1Q25 21 0 21Q-23 19 -34 0Z'
         else:
-            tail='M-30 0 Q-44 -5 -56 -14 L-52 0 -56 15 Q-40 9 -30 0Z'
-            body='M-33 0 C-17 -17 16 -17 36 -1 C15 16 -18 17 -33 0Z'
-        s.append(f'<path d="{tail}" fill="{dark}" stroke="{col}" stroke-width="1" class="tail" style="animation-delay:-{i*.19}s"/>')
-        s.append(f'<path d="M-20 -9 Q-16 -25 5 -21 Q7 -18 14 -10" fill="{dark}" stroke="{col}" stroke-opacity=".52" stroke-width=".8"/>')
-        s.append(f'<path d="{body}" fill="url(#f{i})" stroke="{col}" stroke-width="1.1"/>')
-        for xx in [-17,-9,-1]:
-            s.append(f'<path d="M{xx} -11 Q{xx+6} -4 {xx+5} 5 Q{xx+4} 8 {xx+3} 10" fill="none" stroke="{col}" stroke-opacity=".45" stroke-width=".7"/>')
-        s.append(f'<path d="M7 4 Q0 7 -6 13 Q9 16 14 6" fill="{dark}" opacity=".78"/>')
+            tail='M-30 0Q-44 -5 -56 -14L-52 0 -56 15Q-40 9 -30 0Z'
+            body='M-33 0C-17 -17 16 -17 36 -1C15 16 -18 17 -33 0Z'
+        s.append(f'<path d="{tail}" fill="{d}" stroke="{c}" stroke-width="1.05" class="tail" style="animation-delay:-{i*.13}s"/>')
+        s.append(f'<path d="M-20 -9Q-16 -25 5 -21Q7 -18 14 -10" fill="{d}" stroke="{c}" stroke-opacity=".55" stroke-width=".85"/>')
+        s.append(f'<path d="{body}" fill="url(#fish{i})" stroke="{c}" stroke-width="1.15"/>')
+        s.append(f'<path d="M-23 2Q-11 -8 11 -4M-20 6Q-11 11 6 8" fill="none" stroke="{c}" stroke-opacity=".46" stroke-width=".87"/>')
+        for xx in [-16,-9,-2]:
+            s.append(f'<path d="M{xx} -11Q{xx+6} -4 {xx+5} 5Q{xx+4} 8 {xx+3} 10" fill="none" stroke="{c}" stroke-opacity=".50" stroke-width=".7"/>')
+        s.append(f'<path d="M7 4Q0 7 -6 13Q9 16 14 6" fill="{d}" opacity=".78"/>')
         s.append(circ(23,-3,4,'#f4e9cc'));s.append(circ(24,-3,2,'#10242b'))
-        s.append(f'<path d="M15 -8 Q12 -1 15 7 M33 2 L36 2" fill="none" stroke="{dark}" stroke-width="1.1" opacity=".85"/>')
-        s.append('</g></g>')
-        shown = name if len(name) <= 24 else name[:23]+'…'
-        s.append(txt(0,34,shown,min(14,165/(max(1,len(shown))*.56)),'#f2f6f5',650,'text-anchor="middle"'))
-        s.append(txt(0,49,tag,10,'#bdd6db',450,'text-anchor="middle"'))
+        s.append(f'<path d="M15 -8Q12 -1 15 7M33 2L36 2" fill="none" stroke="{d}" stroke-width="1.1" opacity=".85"/>')
         s.append('</g>')
+        s.append(f'<rect x="-9" y="15" width="18" height="14" rx="5" fill="#102b35" stroke="{c}" stroke-width=".5" opacity=".9"/>')
+        s.append(mono(0,25,str(i+1),8.2,c,700,'text-anchor="middle"'))
+        s.append('</g></g>')
+    s.append('</g>')
+    plants([(66,.39),(357,.43),(554,.36),(851,.49)])
+    s.append('<path d="M0 278H960V334H0Z" fill="#0e2832" stroke="#527276" stroke-width=".7"/>')
+    heading(s,'03','PINNED REPOSITORIES' if pin_source=='public pins' else 'RECENT REPOSITORIES','Repository Reef','#a6dfd2')
+    s.append(mono(931,46,f'{len(fish):02d} / SWIMMING PROJECTS',10,'#b2cecf',600,'text-anchor="end"'))
+    for i,(name,tag,c,d,_) in enumerate(fish):
+        x=30+i*154
+        s.append(circ(x+7,302,7.3,c))
+        s.append(mono(x+7,305,str(i+1),8.2,'#12272e',700,'text-anchor="middle"'))
+        shown=name if len(name)<=19 else name[:18]+'…'
+        s.append(txt(x+19,306,shown,min(13.2,128/max(1,len(shown)*.57)),'#f1f5f6',680))
+        s.append(txt(x+19,322,tag,9.2,'#b0c8cf',500))
     return end(s)
 
 
