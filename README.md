@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./room.svg" width="100%" alt="An animated 3D coding room: typing, a coffee break, responsive screens, and a changing city skyline." />
+  <img src="./studio-room.svg" width="100%" alt="An animated 3D coding room: typing, a coffee break, responsive screens, and a changing city skyline." />
 </p>
 
 ## Hey, I’m Aryan Patel 👋
@@ -15,5 +15,5 @@ I like building for the moments that break an app: a rush on one seat, a request
 
 <p align="center"><img src="./language-orbit.svg" width="100%" alt="Planetary visualization of the current GitHub Linguist language distribution across original public code repositories." /></p>
 
-<p align="center"><a href="https://github.com/Aryan1396?tab=repositories"><img src="./repository-reef.svg" width="100%" alt="Featured public repositories represented by swimming fish." /></a></p>
+<p align="center"><a href="https://github.com/Aryan1396?tab=repositories"><img src="./repository-reef-v3.svg" width="100%" alt="Pinned projects are larger fish and eight other original public projects are smaller fish." /></a></p>
 

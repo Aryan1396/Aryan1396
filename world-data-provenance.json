@@ -6,9 +6,9 @@
       "2025-12-21",
       "2026-12-22"
     ],
-    "total": 274,
+    "total": 270,
     "active_days": 51,
-    "peak_daily": 20,
+    "peak_daily": 16,
     "calendar_cells": 367
   },
   "languages": {
@@ -42,6 +42,16 @@
       "Aryan1396/podcastr-main",
       "Aryan1396/trackexpenses",
       "Aryan1396/slotline-scheduler"
+    ],
+    "small_fish": [
+      "Aryan1396/basin-crm",
+      "Aryan1396/Video-calling",
+      "Aryan1396/pawsaath-app",
+      "Aryan1396/Inventory_Management",
+      "Aryan1396/Spotify",
+      "Aryan1396/Banking-System",
+      "Aryan1396/Blog",
+      "Aryan1396/mern-image-app"
     ]
   }
 }
