@@ -1,0 +1,47 @@
+{
+  "calendar": {
+    "source": "https://github.com/users/Aryan1396/contributions",
+    "counts": "GitHub public contribution calendar tooltips grouped by data-date",
+    "span": [
+      "2025-12-21",
+      "2026-12-22"
+    ],
+    "total": 266,
+    "active_days": 51,
+    "peak_daily": 16,
+    "calendar_cells": 367
+  },
+  "languages": {
+    "source": "https://api.github.com/users/Aryan1396/repos?per_page=100&type=owner",
+    "per_repository_source": "https://api.github.com/repos/Aryan1396/{repo}/languages",
+    "scope": "Original public code repos with a detected primary language, excluding this profile repository. No private code or forks included.",
+    "measure": "GitHub Linguist code bytes",
+    "repository_count": 28,
+    "figures": {
+      "TypeScript": 1588509,
+      "JavaScript": 549912,
+      "CSS": 170453,
+      "HTML": 133492,
+      "Dockerfile": 8645,
+      "Kotlin": 4186,
+      "PLpgSQL": 3427,
+      "Objective-C++": 2723,
+      "PowerShell": 2306,
+      "Ruby": 2259,
+      "HCL": 2177,
+      "Objective-C": 327
+    }
+  },
+  "aquarium": {
+    "source": "https://github.com/Aryan1396",
+    "selection": "public pins",
+    "repositories": [
+      "Aryan1396/SeatLock",
+      "Aryan1396/TenantHub",
+      "Aryan1396/SyncDocs",
+      "Aryan1396/podcastr-main",
+      "Aryan1396/trackexpenses",
+      "Aryan1396/slotline-scheduler"
+    ]
+  }
+}
