@@ -16,14 +16,7 @@ I build web apps and backend systems that hold up when things go wrong. I like t
 
 ## Technical toolkit
 
-<p align="center">
-<img src="./skills-languages.svg" width="350" alt="LANGUAGES: PRIMARY: JavaScript (ES6+) · TypeScript · SQL; FAMILIAR: Python · Java · C++" />
-<img src="./skills-frontend.svg" width="350" alt="FRONTEND: UI: React.js · Next.js · Tailwind CSS; WEB: HTML5 · CSS3 · Yjs" />
-<img src="./skills-backend.svg" width="350" alt="BACKEND &amp; INTEGRATIONS: Node.js · Express.js · NestJS; REST APIs · Socket.io · BullMQ; JWT · RBAC · SAP Integration; Hocuspocus · Stripe" />
-<img src="./skills-data.svg" width="350" alt="DATA &amp; CACHING: PostgreSQL · MongoDB · MySQL; Redis · Database Design; Aggregation Pipelines" />
-<img src="./skills-devops.svg" width="350" alt="DEVOPS &amp; CLOUD: Docker · Jenkins · CI/CD · AWS EC2; Git · GitHub · Postman; Project tools: Nginx · k6" />
-<img src="./skills-fundamentals.svg" width="350" alt="ENGINEERING FUNDAMENTALS: DSA · OOP · System Design; SOLID Principles · Agile; Debugging · Testing; DBMS · OS · Computer Networks" />
-</p>
+<p align="center"><img src="./technical-toolkit-grid.svg" width="100%" alt="Technical toolkit: LANGUAGES: JavaScript (ES6+) · TypeScript · SQL, Familiar: Python · Java · C++; FRONTEND: React.js · Next.js · Tailwind CSS, HTML5 · CSS3 · Yjs; BACKEND &amp; INTEGRATIONS: Node.js · Express.js · NestJS, REST APIs · Socket.io · BullMQ, SAP Integration · Hocuspocus · Stripe; DATABASES &amp; CACHING: PostgreSQL · MongoDB · MySQL · Redis, Database Design · Aggregation Pipelines, Indexing · Query Optimization; SCALABLE SYSTEMS: Nginx Load Balancing · Horizontal Scaling, Redis Caching · Rate Limiting, Distributed Locks · DB Row-Level Locks, WebSockets · CRDTs · Real-time Sync; RELIABILITY &amp; SECURITY: JWT · RBAC · Row-Level Security (RLS), Multi-tenant Isolation · Idempotency, Crash Recovery · Snapshot Compaction, Concurrency &amp; Load Testing (k6); DEVOPS &amp; CLOUD: Docker · Jenkins · CI/CD · AWS EC2, Git · GitHub · Postman; ENGINEERING FUNDAMENTALS: DSA · OOP · System Design · SOLID, Agile · Debugging · Testing, DBMS · Operating Systems · Networks" /></p>
 
 ## Built to hold up
 
