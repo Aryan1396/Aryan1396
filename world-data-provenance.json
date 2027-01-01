@@ -4,24 +4,24 @@
     "counts": "GitHub public contribution calendar tooltips grouped by data-date",
     "span": [
       "2025-12-28",
-      "2026-12-31"
+      "2027-01-01"
     ],
-    "total": 286,
-    "active_days": 53,
+    "total": 283,
+    "active_days": 51,
     "peak_daily": 29,
-    "calendar_cells": 369
+    "calendar_cells": 370
   },
   "languages": {
     "source": "https://api.github.com/users/Aryan1396/repos?per_page=100&type=owner",
     "per_repository_source": "https://api.github.com/repos/Aryan1396/{repo}/languages",
     "scope": "Original public code repos with a detected primary language, excluding this profile repository. No private code or forks included.",
     "measure": "GitHub Linguist code bytes",
-    "repository_count": 28,
+    "repository_count": 27,
     "figures": {
       "TypeScript": 1588509,
-      "JavaScript": 549912,
-      "CSS": 170453,
-      "HTML": 133492,
+      "JavaScript": 415679,
+      "CSS": 170429,
+      "HTML": 133114,
       "Dockerfile": 8645,
       "Kotlin": 4186,
       "PLpgSQL": 3427,
@@ -47,11 +47,11 @@
       "Aryan1396/basin-crm",
       "Aryan1396/Video-calling",
       "Aryan1396/pawsaath-app",
-      "Aryan1396/Inventory_Management",
       "Aryan1396/Spotify",
       "Aryan1396/Banking-System",
       "Aryan1396/Blog",
-      "Aryan1396/mern-image-app"
+      "Aryan1396/mern-image-app",
+      "Aryan1396/leetcode_solutions"
     ]
   }
 }
